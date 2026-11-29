@@ -1,0 +1,1 @@
+import{n as e,t}from"./theme.DMyeu9td.js";var n=()=>document.querySelectorAll(`[data-theme-toggle]`).forEach(e=>{e.setAttribute(`aria-pressed`,String(t()===`dark`))});document.querySelectorAll(`[data-theme-toggle]`).forEach(r=>{r.addEventListener(`click`,()=>{e(t()===`dark`?`light`:`dark`),n()})}),n();

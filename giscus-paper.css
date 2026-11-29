@@ -1,21 +1,21 @@
-/* Giscus theme for the Veldnotities house style: GitHub's light theme on paper, with ink and vermilion. */
+/* Giscus theme for the reading paper on post pages: GitHub's light theme on paper, with the darkened accent. */
 @import url('https://giscus.app/themes/light.css');
 
 main {
-  --color-canvas-default: #f3eee4;
-  --color-canvas-overlay: #f3eee4;
-  --color-canvas-inset: #ece6da;
-  --color-canvas-subtle: #ece6da;
-  --color-border-default: #d8d0bf;
-  --color-border-muted: #d8d0bf;
-  --color-fg-default: #1b1f1a;
-  --color-fg-muted: #6d6a60;
-  --color-accent-fg: #c2381f;
-  --color-accent-emphasis: #c2381f;
-  --color-btn-primary-bg: #1b1f1a;
-  --color-btn-primary-hover-bg: #c2381f;
-  --color-btn-bg: #f3eee4;
-  --color-btn-border: #d8d0bf;
+  --color-canvas-default: #f4f2ee;
+  --color-canvas-overlay: #f4f2ee;
+  --color-canvas-inset: #ebe8e1;
+  --color-canvas-subtle: #ebe8e1;
+  --color-border-default: #e0dcd3;
+  --color-border-muted: #e0dcd3;
+  --color-fg-default: #1c1c1c;
+  --color-fg-muted: #5c5a55;
+  --color-accent-fg: #8a5200;
+  --color-accent-emphasis: #8a5200;
+  --color-btn-primary-bg: #1c1c1c;
+  --color-btn-primary-hover-bg: #8a5200;
+  --color-btn-bg: #f4f2ee;
+  --color-btn-border: #e0dcd3;
 }
 
 .gsc-comment-box,

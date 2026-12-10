@@ -57,3 +57,24 @@ collections:
 
           ## Tips
         hint: "Schrijfvragen: wat at je, wat verraste je, wie ontmoette je, wat zou je een ander aanraden? Koppen mag je vrij aanpassen of weghalen. Foto's kiezen uit je Flickr: 'Foto uit Flickr' in het Invoegen-menu, op een lege regel (1 foto, of 2–3 naast elkaar). Of handmatig: plak de Flickr-foto-URL (flickr.com/photos/…/1234567890) of de korte deellink (flic.kr/p/…) op een eigen regel. 2 of 3 foto's naast elkaar: gebruik de knop 'Foto's naast elkaar'. Maximaal 30 foto's per post."
+
+  - name: settings
+    label: Instellingen
+    files:
+      - name: live
+        label: Live-locatie
+        file: src/data/live.json
+        description: "Waar jullie nu zijn, als er nog geen bericht van die plek is. Verschijnt als 'nu' op de wereldbol en boven de lijst, en verdwijnt vanzelf zodra er een bericht is met de datum bij 'Sinds' of later."
+        fields:
+          - { label: Plaats, name: place, widget: string, required: false, hint: "Bijv. 'Cartagena, Colombia'. Leeg = geen live-locatie op de site." }
+          - label: Sinds
+            name: since
+            widget: datetime
+            time_format: false
+            format: YYYY-MM-DD
+            required: false
+            default: '{{now}}'
+            hint: "De dag dat jullie hier aankwamen. Een bericht met deze datum of later haalt de live-locatie van de site; een inhaalbericht over een eerdere dag niet."
+          - { label: Notitie (optioneel), name: note, widget: string, required: false, maxlength: 80, hint: "Korte zin onder 'Nu in …', bijv. 'Bericht over Capurganá volgt'. Leeg = 'Nog geen bericht van hier. Volgt binnenkort.' Maximaal 80 tekens." }
+          - { label: Breedtegraad (optioneel), name: lat, widget: number, value_type: float, required: false, hint: Alleen invullen als de plaats op de verkeerde plek op de kaart staat. Vul dan ook lengtegraad in. }
+          - { label: Lengtegraad (optioneel), name: lng, widget: number, value_type: float, required: false }

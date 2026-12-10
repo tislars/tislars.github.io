@@ -24,6 +24,13 @@ collections:
         time_format: false
         format: YYYY-MM-DD
         default: '{{now}}'
+      - label: Tot en met (optioneel)
+        name: endDate
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        required: false
+        hint: "Alleen voor een bericht over meerdere dagen: de laatste dag. De site toont dan bijv. 'Dag 10–11 · 7–8 december'. Leeg = één dag."
       - { label: Plaats, name: place, widget: string, hint: "Bijv. 'Hoi An, Vietnam'. Wordt automatisch op de kaart gezet." }
       - label: Breedtegraad (optioneel)
         name: lat

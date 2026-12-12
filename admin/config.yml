@@ -6,6 +6,9 @@ backend:
 site_url: https://tislars.github.io
 display_url: https://tislars.github.io
 media_folder: public/uploads
+# Leave empty optional fields (lat/lng, endDate, cover) out of the front matter instead of writing null.
+output:
+  omit_empty_optional_fields: true
 
 collections:
   - name: posts

@@ -1,0 +1,382 @@
+/* The entry preview in the CMS (preview.js), styled like a post on the site: the light palette of
+   src/styles/global.css and the post layout of src/pages/[year]/[month]/[slug].astro. Keep them in step. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap');
+
+:root {
+  --bg: #f3eee5;
+  --surface-2: #e8e0d2;
+  --ink: #2a2119;
+  --mute: #6b5f51;
+  --line: #e0d6c5;
+  --accent: #b5491f;
+  --accent-ink: #ffffff;
+  --lead: #3a3027;
+  --paper: #fbf8f3;
+  --paper-ink: #2a2119;
+  --paper-mute: #6b5f51;
+  --paper-line: #e6dccb;
+  --paper-link: #a8441d;
+  --sans: 'Archivo', system-ui, sans-serif;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+.cover,
+.head,
+.body {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 2.5rem;
+}
+
+/* On wide screens the title comes first and the cover follows. */
+.cover {
+  order: 1;
+  margin-top: 2.5rem;
+}
+
+.paper {
+  order: 2;
+}
+
+.cover figure.photo {
+  margin: 0;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  border-radius: 18px;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.head {
+  padding-top: 3rem;
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.where p {
+  display: grid;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.where strong {
+  font-weight: 600;
+}
+
+.where span {
+  color: var(--mute);
+  font-size: 0.9375rem;
+}
+
+.draft {
+  margin-left: auto;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+h1 {
+  max-width: 18ch;
+  margin: 1.5rem 0 0;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* The text field is previewed twice: under the title only its opening paragraph (the lead, as on the
+   site), and on the paper everything but that paragraph. Like splitLead() in src/lib/html.ts, only a
+   paragraph of text counts as the lead, not a heading or a photo. */
+.lead [data-rich-text-preview] > :not(p:first-child),
+.lead [data-rich-text-preview] > p:first-child:has([data-component-key]),
+.body [data-rich-text-preview] > p:first-child:not(:has([data-component-key])) {
+  display: none;
+}
+
+.lead p {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  color: var(--lead);
+  font: 400 1.3125rem/1.55 var(--serif);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  max-width: 48rem;
+  margin: 1.75rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.facts > div {
+  margin: -1px 0 0 -1px;
+  padding: 0.75rem 1rem;
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--mute);
+  font-size: 0.8125rem;
+}
+
+.facts dd {
+  margin: 0.125rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* The story on light paper. */
+.paper {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 28px 28px 0 0;
+}
+
+.body {
+  padding-bottom: 4rem;
+  font: 400 1.1875rem/1.7 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+/* The text column, with photos breaking out to the full page width. */
+.body [data-rich-text-preview] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr);
+  column-gap: 2.5rem;
+}
+
+.body [data-rich-text-preview] > * {
+  grid-column: 2;
+}
+
+.body p {
+  margin: 0 0 1.1em;
+}
+
+.body a {
+  color: var(--paper-link);
+}
+
+.body h2 {
+  margin: 1.6em 0 0.4em;
+  font: 700 1.5rem/1.2 var(--sans);
+  font-stretch: 90%;
+  text-wrap: balance;
+}
+
+.body [data-rich-text-preview] > h2:first-child,
+.body [data-rich-text-preview] > p:first-child:not(:has([data-component-key])) + h2 {
+  margin-top: 0;
+}
+
+.body h3 {
+  margin: 1.4em 0 0.3em;
+  font: 700 1.1875rem/1.3 var(--sans);
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.25em;
+}
+
+.body li {
+  margin: 0.35em 0;
+  padding-left: 0.25em;
+}
+
+.body li::marker {
+  color: var(--paper-mute);
+}
+
+.body blockquote {
+  margin: 0 0 1.1em;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--paper-line);
+  font-style: italic;
+}
+
+/* A paragraph with only photos (see preview.js) spans the page, like the figure or row on the site. */
+.body [data-rich-text-preview] > p:has(.photo-block) {
+  grid-column: 1 / -1;
+  margin: 1em 0 1.75em;
+}
+
+.photo-block,
+.photo-block > [data-component-key] {
+  display: block;
+}
+
+.body figure.photo {
+  margin: 0 auto;
+}
+
+/* A lone photo spans the page, but a portrait one no taller than the screen and centred (--ar is set per photo). */
+.body .photo-block > figure.photo {
+  width: min(100%, 85vh * var(--ar, 10));
+}
+
+.photo-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+figure.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--paper-line);
+}
+
+.photo-row figure.photo img,
+.photo-row figure.placeholder {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* No photo yet (loading, or no API key in this browser): its ID and why. */
+figure.placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--paper-mute);
+  font: 400 0.9375rem/1.4 var(--sans);
+  text-align: center;
+}
+
+figure.placeholder div {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 28rem;
+}
+
+figure.placeholder strong {
+  color: var(--paper-ink);
+}
+
+@media (max-width: 699.98px) {
+  .head,
+  .body {
+    padding-inline: 1rem;
+  }
+
+  /* On phones the cover opens the page, edge to edge. */
+  .cover {
+    order: 0;
+    margin-top: 0;
+    padding-inline: 0;
+  }
+
+  .cover img {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .head {
+    order: 1;
+    padding-top: 1.25rem;
+  }
+
+  .head.no-cover {
+    padding-top: 2rem;
+  }
+
+  .lead p {
+    font-size: 1.1875rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paper {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .body {
+    font-size: 1.125rem;
+  }
+
+  .body [data-rich-text-preview] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .body [data-rich-text-preview] > * {
+    grid-column: 1;
+  }
+
+  .photo-row {
+    gap: 0.375rem;
+  }
+
+  /* Photos run to the edges of the preview. */
+  .body [data-rich-text-preview] > p:has(.photo-block) {
+    margin-inline: -1rem;
+  }
+
+  .body .photo-block > figure.photo {
+    width: auto;
+  }
+
+  .body figure.photo img {
+    border-radius: 0;
+  }
+}

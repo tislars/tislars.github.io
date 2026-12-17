@@ -4,7 +4,8 @@
   const API_URL = 'https://api.flickr.com/services/rest/';
   const PER_PAGE = 60;
   const MAX_PER_ROW = 3;
-  const FLICKR_URL = String.raw`https?:\/\/(?:www\.)?flickr\.com\/photos\/[^\s/]+\/\d+[^\s]*`;
+  // A photo page URL or a short link from the Flickr app (flic.kr/p/…), as in src/lib/flickr.ts.
+  const FLICKR_URL = String.raw`https?:\/\/(?:(?:www\.)?flickr\.com\/photos\/[^\s/]+\/\d+[^\s]*|flic\.kr\/p\/[1-9a-km-zA-HJ-NP-Z]+\/?)`;
   const INVALID_KEY = 100;
 
   const readKey = () => {
@@ -22,6 +23,8 @@
     } catch {
       /* storage unavailable: the key only lasts until the dialog closes */
     }
+    // The photos in the preview (preview.js) load again with the new key.
+    window.dispatchEvent(new Event('flickr-key-change'));
   };
 
   let sessionKey = readKey();
@@ -256,7 +259,7 @@
     });
   }
 
-  window.flickrPicker = { pickPhotos };
+  window.flickrPicker = { pickPhotos, call, getKey: () => sessionKey, FLICKR_URL };
 
   if (!window.CMS) return;
   const h = CMS.React.createElement;
@@ -296,10 +299,8 @@
     pattern: new RegExp(FLICKR_URL),
     fromInline: (match) => ({ url: match[0] }),
     toInline: ({ url }) => url ?? '',
-    toPreview: ({ url }) => {
-      const count = url?.split('\n').filter(Boolean).length ?? 0;
-      return count > 1 ? `📷 ${count} Flickr-foto's naast elkaar` : `📷 Flickr-foto ${url?.match(/\/photos\/[^/]+\/(\d+)/)?.[1] ?? ''}`;
-    },
+    // A photo in the preview pane, a short label in the editor (see preview.js).
+    toPreview: ({ url }) => window.flickrPreview?.photos(url?.split('\n') ?? []) ?? url,
     onInsert: async () => {
       const urls = await pickPhotos({ max: MAX_PER_ROW });
       return urls?.length ? { url: urls.join('\n') } : null;

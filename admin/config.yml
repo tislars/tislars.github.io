@@ -54,7 +54,7 @@ collections:
         fields:
           - { label: Label, name: label, widget: string, hint: "Bijv. 'Aankomst' of 'Temperatuur'. Maximaal 20 tekens.", maxlength: 20 }
           - { label: Waarde, name: value, widget: string, hint: "Bijv. '8 uur bus' of '±25°'. Maximaal 30 tekens.", maxlength: 30 }
-      - { label: Concept, name: draft, widget: boolean, default: false, hint: Concepten staan niet op de site. }
+      - { label: Concept, name: draft, widget: boolean, default: false, hint: "Concepten staan niet in de lijst, op de kaart of in RSS, maar wel op een verborgen voorbeeldadres: tislars.github.io/concept/<code>/. De code verandert niet zolang de slug (de naam na de datum) gelijk blijft. Vraag het adres aan Claude." }
       - label: Tekst
         name: body
         widget: markdown
@@ -88,3 +88,24 @@ collections:
           - { label: Notitie (optioneel), name: note, widget: string, required: false, maxlength: 80, hint: "Korte zin onder 'Nu in …', bijv. 'Bericht over Capurganá volgt'. Leeg = 'Nog geen bericht van hier. Volgt binnenkort.' Maximaal 80 tekens." }
           - { label: Breedtegraad (optioneel), name: lat, widget: number, value_type: float, required: false, hint: Alleen invullen als de plaats op de verkeerde plek op de kaart staat. Vul dan ook lengtegraad in. }
           - { label: Lengtegraad (optioneel), name: lng, widget: number, value_type: float, required: false }
+      - name: notice
+        label: Offline-melding
+        file: src/data/notice.json
+        description: "Een korte melding bovenaan de homepage als er een tijdje geen berichten kunnen komen, bijv. op zee, in de Amazone of tijdens een lange trek. Staat er alleen van 'Van' tot en met 'Tot en met' (tijd van de reis), en verdwijnt vanzelf zodra er een bericht is met de datum bij 'Van' of later."
+        fields:
+          - { label: Tekst, name: text, widget: string, required: false, hint: "Bijv. 'Vier dagen in de Amazone, zonder bereik. Rond dag 40 zijn we weer online.' Leeg = geen melding op de site." }
+          - label: Van
+            name: from
+            widget: datetime
+            time_format: false
+            format: YYYY-MM-DD
+            required: false
+            default: '{{now}}'
+            hint: "De eerste dag zonder bereik. Een bericht met deze datum of later haalt de melding van de site; een inhaalbericht over een eerdere dag niet."
+          - label: Tot en met
+            name: until
+            widget: datetime
+            time_format: false
+            format: YYYY-MM-DD
+            required: false
+            hint: "De laatste dag dat de melding er staat. Daarna verdwijnt hij vanzelf, ook als er nog geen nieuw bericht is. Zonder deze datum (of met een datum vóór 'Van') staat de melding uit."

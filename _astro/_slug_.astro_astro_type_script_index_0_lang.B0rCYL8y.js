@@ -1,1 +1,0 @@
-import{n as e}from"./newposts.BJmDyMRB.js";e(location.pathname.endsWith(`/`)?location.pathname:`${location.pathname}/`);

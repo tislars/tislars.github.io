@@ -1,0 +1,1 @@
+import{n as e}from"./newposts.49UKdqU0.js";e(location.pathname.endsWith(`/`)?location.pathname:`${location.pathname}/`);
